@@ -1,0 +1,25 @@
+Column,Meaning,Data type,Unit,Allowed range,Missing value code
+observation_id,Unique ID of the observation (hour slot) in the log,string,-,OBS-00001 ... OBS-02190,none (never missing)
+observation_date,Calendar date of the observation,date (YYYY-MM-DD),date,2025-01-01 ... 2025-12-31,none
+observation_time,Start of the one-hour observation slot,time (HH:MM),local time UTC+5,10:00 ... 21:00,none
+observation_hour,Hour of the slot as a number,integer,hour,10 ... 21,none
+mall_location,Mall where the car park was observed,categorical (3),-,"MEGA Alma-Ata, MEGA Park, MEGA Silk Way",none
+city,City of the mall,categorical (2),-,"Almaty, Astana",none
+day_of_week,Day name of observation_date,categorical (7),-,Monday ... Sunday,none
+is_weekend,1 if Saturday or Sunday,binary 0/1,-,"0, 1",none
+is_public_holiday,"1 if official day off in Kazakhstan, 2025 (real calendar)",binary 0/1,-,"0, 1",none
+is_day_off,1 if weekend or public holiday (5 Jan 2025 = working Sunday),binary 0/1,-,"0, 1",none
+is_event_day,"1 if a special event day (mall event, sale, pre-New-Year) - GROUP for H2",binary 0/1,-,"0, 1",none
+event_type,Type of special day,categorical (4),-,"none, mall_event, sale_event, pre_new_year",none
+arrival_period,Part of the day of the slot,"categorical (5, ordered)",-,Morning 10-11 ... Late evening 20-21,none
+is_peak_hour,1 if peak window: workdays 17:00-20:59; days off 12:00-19:59 - GROUP for H1,binary 0/1,-,"0, 1",none
+incoming_cars_per_hour,Cars arriving at the parking entrance during the hour,integer,cars / hour,"0 ... 2,500",blank (NA)
+parking_capacity,Number of parking spaces of the mall (public figure),integer,spaces,"1,119 / 1,740 / 2,140",none
+occupied_spaces,Occupied spaces at mid-hour,integer,spaces,0 ... parking_capacity,none
+available_spaces,Free spaces at mid-hour = capacity - occupied,integer,spaces,0 ... parking_capacity,none
+occupancy_rate,occupied_spaces / parking_capacity,float,share (0-1),0.00 ... 1.00,none
+high_occupancy,1 if occupancy_rate >= 0.85 (85% rule) - TARGET for H2,binary 0/1,-,"0, 1",none
+congestion_level,"Band of occupancy_rate: <0.60 Low, 0.60-0.85 Moderate, 0.85-0.95 High, >=0.95 Critical","categorical (4, ordered)",-,"Low, Moderate, High, Critical",none
+entry_wait_min,Average wait from joining the entrance queue to passing the barrier - TARGET for H1,float,minutes,0 ... 180,blank (NA)
+space_search_min,Average time to find a free space after entering,float,minutes,> 0 ... 60,blank (NA)
+data_origin,Flag that the record is simulated,categorical (1),-,simulated,none
